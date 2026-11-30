@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1e8">
+  <meta name="description" content="Маленькое место, чтобы записать лишнее и выбросить это.">
+  <title>оставь здесь.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='14' width='72' height='72' rx='22' fill='%23d9ef69'/%3E%3Cpath d='M34 38h32M40 38l3 31h14l3-31M45 31h10' fill='none' stroke='%231d1d1b' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="app-shell" id="app">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="На главную" id="home-link">оставь<span>.</span></a>
+      <div class="topbar-right">
+        <span class="step-indicator" id="step-indicator">01 / 03</span>
+        <button class="quiet-button restart-button" id="restart-button" type="button" hidden>сначала ↗</button>
+      </div>
+    </header>
+
+    <section class="stage state-stage" id="state-stage" aria-labelledby="main-title">
+      <div class="intro-copy">
+        <p class="eyebrow">НЕ ОБЯЗАТЕЛЬНО НОСИТЬ ВСЁ С СОБОЙ</p>
+        <h1 id="main-title">Что сегодня<br>оставим здесь?</h1>
+        <p class="subcopy">Выбери, что ближе. Можно не объяснять.</p>
+      </div>
+      <div class="state-options" role="group" aria-label="Выбери своё состояние">
+        <button class="state-chip" type="button" data-state="злюсь">злюсь <span>↗</span></button>
+        <button class="state-chip" type="button" data-state="тревожно">тревожно <span>↗</span></button>
+        <button class="state-chip" type="button" data-state="грустно">грустно <span>↗</span></button>
+        <button class="state-chip" type="button" data-state="устала">устала <span>↗</span></button>
+        <button class="state-chip state-chip-wide" type="button" data-state="всё сразу">всё сразу <span>↗</span></button>
+      </div>
+      <div class="tiny-note">Здесь можно быть не в порядке.</div>
+      <span class="decor-star star-one" aria-hidden="true">✳</span>
+      <span class="decor-star star-two" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="stage bin-stage" id="bin-stage" aria-labelledby="bin-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ТВОЁ СОСТОЯНИЕ: <span id="chosen-state-label">—</span></p>
+          <h2 id="bin-title">Куда это отправим?</h2>
+        </div>
+        <button class="back-link" type="button" id="back-to-state">← назад</button>
+      </div>
+      <div class="bin-grid" id="bin-grid" role="group" aria-label="Выбери мусорку">
+        <button class="bin-option" type="button" data-bin="cloudy" aria-label="Выбрать пушистую мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-cloudy.jpg" alt="Белая мусорка с забавными глазами" loading="eager"></span>
+          <span class="bin-caption">пушистик</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="mesh" aria-label="Выбрать прозрачную мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-mesh.jpg" alt="Серая сетчатая мусорка" loading="eager"></span>
+          <span class="bin-caption">спокойная</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="dark" aria-label="Выбрать чёрную мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-dark.jpg" alt="Чёрная мусорка с глазами" loading="eager"></span>
+          <span class="bin-caption">с характером</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="duo" aria-label="Выбрать пару мусорок">
+          <span class="bin-image-wrap"><img src="assets/images/bin-duo.jpg" alt="Две светлые мусорки рядом" loading="eager"></span>
+          <span class="bin-caption">компания</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="soft" aria-label="Выбрать мягкую мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-soft.jpg" alt="Светлая мусорка с тканью" loading="eager"></span>
+          <span class="bin-caption">нежная</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="duck" aria-label="Выбрать мусорку-утёнка">
+          <span class="bin-image-wrap"><img src="assets/images/bin-duck.jpg" alt="Белая мусорка с оранжевыми лапками" loading="eager"></span>
+          <span class="bin-caption">утёнок</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="olive" aria-label="Выбрать зелёную мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-olive.jpg" alt="Оливковая мусорка с глазами" loading="eager"></span>
+          <span class="bin-caption">оливка</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+        <button class="bin-option" type="button" data-bin="classic" aria-label="Выбрать классическую мусорку">
+          <span class="bin-image-wrap"><img src="assets/images/bin-classic.jpg" alt="Классическая сетчатая мусорка с комками бумаги" loading="eager"></span>
+          <span class="bin-caption">классика</span><span class="select-mark" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="stage workspace" id="workspace" hidden aria-label="Твоя мусорка">
+      <div class="workspace-top">
+        <span class="mood-pill" id="workspace-mood">сегодня: —</span>
+        <span class="note-counter" id="note-counter">0 записок отправлено</span>
+      </div>
+      <div class="bin-scene" id="bin-scene">
+        <div class="scene-orbit" aria-hidden="true"></div>
+        <div class="scene-sparkle sparkle-a" aria-hidden="true">✳</div>
+        <div class="scene-sparkle sparkle-b" aria-hidden="true">·</div>
+        <img class="selected-bin" id="selected-bin" src="" alt="Выбранная мусорка">
+        <p class="scene-caption" id="scene-caption">готова принять лишнее</p>
+      </div>
+      <div class="bottom-dock">
+        <button class="notebook-button" id="open-notebook" type="button" aria-label="Написать новую записку" disabled>
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path d="M14 8.5h20a3 3 0 0 1 3 3v26H14a4 4 0 0 1-4-4v-21a4 4 0 0 1 4-4Z" />
+            <path d="M15 8.5v29M20 16h11M20 22h11M20 28h8" />
+            <path d="M9.5 15h5M9.5 22h5M9.5 29h5" />
+          </svg>
+          <span class="dock-dot" aria-hidden="true"></span>
+        </button>
+        <span class="dock-hint">нажми, чтобы написать</span>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="site-footer">
+      <span>маленький способ выдохнуть</span>
+      <span class="footer-mark">✳</span>
+    </footer>
+  </main>
+
+  <div class="modal" id="note-modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="note-dialog" role="dialog" aria-modal="true" aria-labelledby="note-dialog-title">
+      <div class="dialog-topline">
+        <p id="note-dialog-title">ВЫПИШИ ВСЁ, ЧТО ХОЧЕТСЯ ОСТАВИТЬ</p>
+        <button class="close-button" id="close-notebook" type="button" aria-label="Закрыть блокнот">×</button>
+      </div>
+      <div class="paper-area">
+        <div class="paper-card" id="paper-card">
+          <img class="paper-background" src="assets/images/notebook-paper.png" alt="" draggable="false">
+          <label class="visually-hidden" for="note-input">Текст записки</label>
+          <textarea id="note-input" class="note-input" placeholder="Пиши. Здесь можно всё." maxlength="1600" spellcheck="false" autocapitalize="sentences"></textarea>
+        </div>
+      </div>
+      <div class="dialog-bottom">
+        <span class="write-tip">это останется только здесь</span>
+        <button class="throw-button" id="throw-button" type="button" disabled>
+          <span>СМЯТЬ И ВЫБРОСИТЬ</span><span class="throw-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="flight-layer" id="flight-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">отправлено ✳</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
